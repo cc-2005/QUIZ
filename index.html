@@ -1,59 +1,75 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>汉方青汁｜轻量推荐问卷</title>
+  <title>한방 청즙 | 간편 추천 설문</title>
   <style>
-    :root { --max: 860px; }
-    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-           margin: 0; background: #f6f7fb; color: #111; }
-    header { padding: 20px 16px; background: white; border-bottom: 1px solid #e9e9ef; }
-    header .wrap { max-width: var(--max); margin: 0 auto; }
+    :root { --max: 900px; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei",
+           "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif; margin: 0; background:#f6f7fb; color:#111; }
+    header { padding: 18px 16px; background: #fff; border-bottom: 1px solid #e9e9ef; }
+    header .wrap, main .wrap, footer .wrap { max-width: var(--max); margin: 0 auto; }
     h1 { margin: 0 0 6px; font-size: 20px; }
-    .sub { margin: 0; color: #555; font-size: 13px; line-height: 1.5; }
+    .sub { margin: 0; color:#555; font-size: 13px; line-height: 1.5; }
     main { padding: 16px; }
-    .wrap { max-width: var(--max); margin: 0 auto; }
-    .card { background: white; border: 1px solid #ececf3; border-radius: 14px; padding: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+    .card { background:#fff; border:1px solid #ececf3; border-radius:14px; padding:14px; box-shadow:0 1px 0 rgba(0,0,0,.02); }
+    .row { display:grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 760px) { .row.two { grid-template-columns: 1fr 1fr; } }
+    .field { display:grid; gap:6px; }
+    input[type="text"], textarea, select {
+      width:100%; padding:10px 12px; border-radius:12px; border:1px solid #ececf3; outline:none; background:#fff;
+    }
+    textarea { min-height: 78px; resize: vertical; }
     .q { padding: 14px 0; border-top: 1px dashed #eee; }
     .q:first-child { border-top: 0; }
     .q-title { font-weight: 650; margin: 0 0 10px; }
-    .q-hint { margin: -6px 0 10px; color: #666; font-size: 12px; }
-    .opt { display: grid; gap: 8px; }
-    label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px;
-            border: 1px solid #ececf3; border-radius: 12px; cursor: pointer; }
-    label:hover { background: #fafafe; }
+    .q-hint { margin: -6px 0 10px; color:#666; font-size: 12px; }
+    .opt { display:grid; gap:8px; }
+    label.optline { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid #ececf3; border-radius:12px; cursor:pointer; }
+    label.optline:hover { background:#fafafe; }
     input[type="radio"], input[type="checkbox"] { margin-top: 2px; }
-    .row { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 720px) { .row.two { grid-template-columns: 1fr 1fr; } }
-    .field { display: grid; gap: 6px; }
-    input[type="text"], textarea, select {
-      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #ececf3; outline: none; background: white;
-    }
-    textarea { min-height: 80px; resize: vertical; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    button { border: 0; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 650; background: #111; color: white; }
-    button.secondary { background: #eef0f8; color: #111; }
-    button.ghost { background: transparent; color: #111; border: 1px solid #ececf3; }
-    .msg { margin-top: 10px; color: #b00020; font-size: 13px; }
-    .result { margin-top: 14px; padding: 14px; border-radius: 14px; border: 1px solid #e7e7f2; background: #fbfbff; }
-    .badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; border: 1px solid #e7e7f2; background: white; font-size: 12px; margin-right: 8px;}
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12px; }
-    footer { padding: 16px; color: #666; font-size: 12px; }
-    footer .wrap { max-width: var(--max); margin: 0 auto; }
-    .muted { color: #666; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top: 14px; }
+    button { border:0; border-radius:12px; padding:10px 14px; cursor:pointer; font-weight:650; background:#111; color:#fff; }
+    button.secondary { background:#eef0f8; color:#111; }
+    button.ghost { background:transparent; color:#111; border:1px solid #ececf3; }
+    .msg { margin-top: 10px; color:#b00020; font-size: 13px; }
+    .result { margin-top:14px; padding:14px; border-radius:14px; border:1px solid #e7e7f2; background:#fbfbff; }
+    .badge { display:inline-flex; padding:4px 10px; border-radius:999px; border:1px solid #e7e7f2; background:#fff; font-size:12px; margin-right:8px; }
     .pill { display:inline-flex; padding:6px 10px; border-radius:999px; border:1px solid #ececf3; background:#fff; margin:6px 6px 0 0; font-size:12px; }
+    .muted { color:#666; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size:12px; }
+    footer { padding: 14px 16px; color:#666; font-size:12px; }
+    .langbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top: 10px; }
+    .langbtn { padding:8px 10px; border-radius:12px; border:1px solid #ececf3; background:#fff; cursor:pointer; font-weight:650; }
+    .langbtn.active { background:#111; color:#fff; border-color:#111; }
+    .topline { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .smalllink { color:#111; text-decoration: underline; cursor:pointer; font-size:12px; user-select:none; }
   </style>
 </head>
 
 <body>
 <header>
   <div class="wrap">
-    <h1>汉方青汁｜轻量推荐问卷</h1>
-    <p class="sub">
-      用时约 1–2 分钟。用于匹配更适合你的 SKU（明眸 / 轻盈 / 润喉）以及更容易坚持的口味与饮用节奏。<br/>
-      <span class="muted">（默认不上传任何数据；你可在最后导出 JSON 自行留存。）</span>
-    </p>
+    <div class="topline">
+      <div>
+        <h1 id="t_title">한방 청즙 | 간편 추천 설문</h1>
+        <p class="sub" id="t_sub">
+          약 1–2분 소요. 나에게 맞는 SKU(명안/가벼움/목편안)와 꾸준히 마시기 쉬운 맛·섭취 리듬을 추천해 드립니다.<br/>
+          <span class="muted">※ 기본적으로 데이터는 업로드되지 않으며, 결과를 JSON으로 내보낼 수 있습니다.</span>
+        </p>
+      </div>
+      <div style="text-align:right;">
+        <!-- 这里也固定双语，减少认知负担 -->
+        <div class="muted" id="t_langhint_fixed">언어 선택 / 请选择语言</div>
+        <div class="langbar">
+          <button class="langbtn" type="button" id="btnZh">中文</button>
+          <button class="langbtn active" type="button" id="btnKo">한국어</button>
+        </div>
+        <!-- 永远双语显示 -->
+        <div class="smalllink" id="btnToggleLang" title="언어 변경 / 切换语言">언어 변경 / 切换语言</div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -64,13 +80,13 @@
 
         <div class="row two">
           <div class="field">
-            <label class="q-title" for="name">称呼（可选）</label>
-            <input id="name" type="text" placeholder="例如：小林 / 匿名" />
+            <label class="q-title" for="name" id="t_name_label">이름/호칭 (선택)</label>
+            <input id="name" type="text" placeholder="예: 민지 / 익명" />
           </div>
           <div class="field">
-            <label class="q-title" for="age">年龄段（可选）</label>
+            <label class="q-title" for="age" id="t_age_label">연령대 (선택)</label>
             <select id="age">
-              <option value="">不填</option>
+              <option value="" id="t_age_0">입력 안 함</option>
               <option value="18-24">18–24</option>
               <option value="25-34">25–34</option>
               <option value="35-44">35–44</option>
@@ -79,183 +95,466 @@
           </div>
         </div>
 
-        <!-- Q1：核心场景（决定主SKU） -->
         <div class="q">
-          <p class="q-title">1) 你最典型的“需要它的时刻”是哪种？（单选）</p>
-          <p class="q-hint">这一题基本决定主推 SKU</p>
+          <p class="q-title" id="t_q1">1) ‘가장 필요할 때’는 언제인가요? (단일 선택)</p>
+          <p class="q-hint" id="t_q1_hint">이 문항이 추천 SKU를 가장 크게 결정합니다.</p>
           <div class="opt">
-            <label><input type="radio" name="scene" value="eyes"> 高强度看屏幕：眼睛干涩、脑力消耗大、下午容易疲惫</label>
-            <label><input type="radio" name="scene" value="heavy"> 久坐与沉重感：身体发沉、下肢易浮肿、久坐后整体不适</label>
-            <label><input type="radio" name="scene" value="throat"> 换季或用嗓多：嗓子干痒不适、容易发紧、讲话需求大</label>
-            <label><input type="radio" name="scene" value="daily"> 没有明显问题：主要是日常保养/补充蔬菜感</label>
-          </div>
-        </div>
-
-        <!-- Q2：次级症状（用于纠偏/给备选） -->
-        <div class="q">
-          <p class="q-title">2) 最近两周，你更常出现哪类“小困扰”？（单选）</p>
-          <div class="opt">
-            <label><input type="radio" name="secondary" value="eyes"> 眼干、酸胀、盯屏久了不舒服</label>
-            <label><input type="radio" name="secondary" value="heavy"> 久坐后发沉、容易水肿、精神黏糊</label>
-            <label><input type="radio" name="secondary" value="throat"> 喉咙干、讲话多就不适、空气一干就明显</label>
-            <label><input type="radio" name="secondary" value="none"> 没有特别困扰</label>
-          </div>
-        </div>
-
-        <!-- Q3：饮用时段（用于节奏与话术） -->
-        <div class="q">
-          <p class="q-title">3) 你更可能把它安排在一天的哪个时段？（单选）</p>
-          <div class="opt">
-            <label><input type="radio" name="time" value="morning"> 早上（起床后/早餐前后）</label>
-            <label><input type="radio" name="time" value="noon"> 中午/下午（午餐前后/下午容易困时）</label>
-            <label><input type="radio" name="time" value="night"> 晚上（晚餐后/睡前 2–3 小时）</label>
-            <label><input type="radio" name="time" value="flex"> 不固定，看情况</label>
-          </div>
-        </div>
-
-        <!-- Q4：强度偏好（温和 vs 明显） -->
-        <div class="q">
-          <p class="q-title">4) 你更喜欢哪种体验？（单选）</p>
-          <div class="opt">
-            <label><input type="radio" name="style" value="gentle"> 轻负担、长期坚持（温和稳定）</label>
-            <label><input type="radio" name="style" value="target"> 更想快速“感受到变化”（目标感更强）</label>
-          </div>
-        </div>
-
-        <!-- Q5：口味接受度（贴合你口味路线） -->
-        <div class="q">
-          <p class="q-title">5) 你对“草本/青感”的接受度？（单选）</p>
-          <p class="q-hint">决定用“微甜抹茶 / 清爽轻饮 / 清爽果甜温润”哪条口味路线更好坚持</p>
-          <div class="opt">
-            <label><input type="radio" name="taste" value="matcha"> 能接受微甜抹茶感（希望把草本苦感压下去）</label>
-            <label><input type="radio" name="taste" value="lightfruit"> 更想要清爽轻饮/水果调，尽量降低“药感联想”</label>
-            <label><input type="radio" name="taste" value="freshsweet"> 更偏清爽果甜/温润顺口，喝的时候就有“润”的即时感</label>
-          </div>
-        </div>
-
-        <!-- Q6：冲泡偏好（用于建议） -->
-        <div class="q">
-          <p class="q-title">6) 你能接受的冲泡方式？（单选）</p>
-          <div class="opt">
-            <label><input type="radio" name="prep" value="water"> 只用水冲（最快）</label>
-            <label><input type="radio" name="prep" value="milk"> 偶尔加奶/豆乳（更顺口）</label>
-            <label><input type="radio" name="prep" value="shake"> 摇一摇/搅拌/加冰（口感更像饮料）</label>
-          </div>
-        </div>
-
-        <!-- 可选题：避开情况 -->
-        <div class="q">
-          <p class="q-title">可选：有没有需要避开的情况？（多选，可不选）</p>
-          <p class="q-hint">仅做提醒，不提供医疗建议</p>
-          <div class="opt">
-            <label><input type="checkbox" name="avoid" value="pregnant"> 备孕/孕期/哺乳期</label>
-            <label><input type="checkbox" name="avoid" value="medicine"> 正在规律用药</label>
-            <label><input type="checkbox" name="avoid" value="allergy"> 对草本/甜味来源/乳豆类过敏或不耐</label>
-            <label><input type="checkbox" name="avoid" value="none"> 无</label>
+            <label class="optline"><input type="radio" name="scene" value="eyes"><span id="t_q1_a">고강도 화면 사용: 눈 건조/피로, 두뇌 소모, 오후에 쉽게 지침</span></label>
+            <label class="optline"><input type="radio" name="scene" value="heavy"><span id="t_q1_b">오래 앉아 있음/무거움: 몸이 처지고, 다리가 붓기 쉬움, 전반적으로 불편</span></label>
+            <label class="optline"><input type="radio" name="scene" value="throat"><span id="t_q1_c">환절기/목 사용 많음: 목이 건조·간질, 쉽게 뻣뻣해짐, 말할 일이 많음</span></label>
+            <label class="optline"><input type="radio" name="scene" value="daily"><span id="t_q1_d">특별한 문제 없음: 일상 케어/채소 보충 느낌으로</span></label>
           </div>
         </div>
 
         <div class="q">
-          <p class="q-title">可选：你最想它带来的一个变化是什么？（一句话）</p>
-          <textarea id="wish" placeholder="例如：下午不那么昏沉 / 眼睛舒服点 / 嗓子不干 / 久坐不那么沉"></textarea>
+          <p class="q-title" id="t_q2">2) 최근 2주 동안 더 자주 느낀 ‘작은 불편’은? (단일 선택)</p>
+          <div class="opt">
+            <label class="optline"><input type="radio" name="secondary" value="eyes"><span id="t_q2_a">눈 건조/뻑뻑함, 화면을 오래 보면 불편</span></label>
+            <label class="optline"><input type="radio" name="secondary" value="heavy"><span id="t_q2_b">오래 앉으면 무겁고 붓는 느낌, 컨디션이 둔함</span></label>
+            <label class="optline"><input type="radio" name="secondary" value="throat"><span id="t_q2_c">목이 건조/불편, 공기가 건조하면 더 심함</span></label>
+            <label class="optline"><input type="radio" name="secondary" value="none"><span id="t_q2_d">딱히 없음</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <p class="q-title" id="t_q3">3) 하루 중 언제 마시기 가장 쉬울까요? (단일 선택)</p>
+          <div class="opt">
+            <label class="optline"><input type="radio" name="time" value="morning"><span id="t_q3_a">아침 (기상 후/아침 식사 전후)</span></label>
+            <label class="optline"><input type="radio" name="time" value="noon"><span id="t_q3_b">점심/오후 (점심 전후/오후에 졸릴 때)</span></label>
+            <label class="optline"><input type="radio" name="time" value="night"><span id="t_q3_c">저녁 (저녁 식사 후/취침 2–3시간 전)</span></label>
+            <label class="optline"><input type="radio" name="time" value="flex"><span id="t_q3_d">일정하지 않음</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <p class="q-title" id="t_q4">4) 어떤 ‘체감 스타일’을 선호하나요? (단일 선택)</p>
+          <div class="opt">
+            <label class="optline"><input type="radio" name="style" value="gentle"><span id="t_q4_a">부담 없이 꾸준히 (부드럽고 안정적)</span></label>
+            <label class="optline"><input type="radio" name="style" value="target"><span id="t_q4_b">변화가 느껴지는 편이 좋음 (목표 지향)</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <p class="q-title" id="t_q5">5) ‘허브/청’ 느낌(쌉싸름함)에 대한 수용도는? (단일 선택)</p>
+          <p class="q-hint" id="t_q5_hint">맛 라인(말차/상큼 라이트/상큼·은은 달콤)을 맞추기 위해 사용합니다.</p>
+          <div class="opt">
+            <label class="optline"><input type="radio" name="taste" value="matcha"><span id="t_q5_a">은은한 단맛+말차 느낌 OK (허브 쓴맛은 최대한 가리고 싶음)</span></label>
+            <label class="optline"><input type="radio" name="taste" value="lightfruit"><span id="t_q5_b">상큼한 라이트/과일 느낌 선호 ( ‘약맛’ 연상 최소화)</span></label>
+            <label class="optline"><input type="radio" name="taste" value="freshsweet"><span id="t_q5_c">상큼·은은 달콤/부드러운 느낌 (마시는 순간 ‘촉촉함’ 체감)</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <p class="q-title" id="t_q6">6) 가능한 섞는 방식은? (단일 선택)</p>
+          <div class="opt">
+            <label class="optline"><input type="radio" name="prep" value="water"><span id="t_q6_a">물만 타서 (가장 빠름)</span></label>
+            <label class="optline"><input type="radio" name="prep" value="milk"><span id="t_q6_b">가끔 우유/두유 추가 (더 부드럽게)</span></label>
+            <label class="optline"><input type="radio" name="prep" value="shake"><span id="t_q6_c">흔들기/섞기/얼음 추가 (음료처럼)</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <p class="q-title" id="t_opt1">선택: 피하고 싶은 상황이 있나요? (복수 선택 가능)</p>
+          <p class="q-hint" id="t_opt1_hint">안내용이며 의료 조언을 제공하지 않습니다.</p>
+          <div class="opt">
+            <label class="optline"><input type="checkbox" name="avoid" value="pregnant"><span id="t_opt1_a">임신/수유/임신 준비 중</span></label>
+            <label class="optline"><input type="checkbox" name="avoid" value="medicine"><span id="t_opt1_b">규칙적으로 복용 중인 약이 있음</span></label>
+            <label class="optline"><input type="checkbox" name="avoid" value="allergy"><span id="t_opt1_c">허브/감미 원료/유제품·두류 알레르기 또는 불내증</span></label>
+            <label class="optline"><input type="checkbox" name="avoid" value="none"><span id="t_opt1_d">해당 없음</span></label>
+          </div>
+        </div>
+
+        <div class="q">
+          <p class="q-title" id="t_opt2">선택: 가장 기대하는 변화 한 가지는? (한 문장)</p>
+          <textarea id="wish" placeholder="예: 오후에 덜 처지기 / 눈이 편해지기 / 목이 덜 건조하기 / 오래 앉아도 덜 무겁기"></textarea>
         </div>
 
         <div class="actions">
-          <button type="submit">生成我的推荐</button>
-          <button class="secondary" type="button" id="btnReset">清空重做</button>
-          <button class="ghost" type="button" id="btnExport">导出结果 JSON</button>
+          <button type="submit" id="t_btn_submit">내 추천 보기</button>
+          <button class="secondary" type="button" id="btnReset">다시 하기</button>
+          <button class="ghost" type="button" id="btnExport">결과 JSON 내보내기</button>
         </div>
 
         <div class="msg" id="msg" aria-live="polite"></div>
         <div class="result" id="result" style="display:none;"></div>
       </form>
     </div>
-
-    <footer>
-      <div class="wrap">
-        <div class="muted">
-          说明：推荐用于产品选择与饮用建议，不替代专业医疗意见。若处于特殊生理阶段或规律用药，建议先咨询专业人士并核对成分适配性。
-        </div>
-      </div>
-    </footer>
   </div>
 </main>
 
+<footer>
+  <div class="wrap">
+    <div class="muted" id="t_footer">
+      안내: 본 추천은 제품 선택 및 섭취 방법 제안용이며, 전문 의료 조언을 대체하지 않습니다.
+      특수 상황(임신/수유/약 복용 등)이 있다면 성분 적합성을 확인하고 전문가와 상담하세요.
+    </div>
+  </div>
+</footer>
+
 <script>
-  // 你的三款 SKU（按你给的表：主草本 + 协同草本 + 口味路线）
-  const SKUS = {
-    EYE: {
-      key: "EYE",
-      name: "明眸款",
-      scene: "高强度屏幕使用",
-      need: "眼睛干涩、脑力消耗、下午易疲惫",
-      herbs: { main: "杭白菊", coop: "决明子（严格控制总量以规避苦感）" },
-      tasteRoute: "微甜或抹茶主导，通过风味结构有效掩蔽草本苦感",
-      coreCopy: "更适合高强度用眼与屏幕场景，强调“清爽不负担 + 好坚持”。"
+  // ===================== i18n =====================
+  const I18N = {
+    zh: {
+      htmlLang: "zh-CN",
+      pageTitle: "汉方青汁 | 轻量推荐问卷",
+      title: "汉方青汁｜轻量推荐问卷",
+      sub: "用时约 1–2 分钟。用于匹配更适合你的 SKU（明眸 / 轻盈 / 润喉）与更容易坚持的口味和饮用节奏。<br/><span class='muted'>（默认不上传任何数据；可导出 JSON 自行留存。）</span>",
+      nameLabel: "称呼（可选）",
+      namePh: "例如：小林 / 匿名",
+      ageLabel: "年龄段（可选）",
+      age0: "不填",
+
+      q1: "1) 你最典型的“需要它的时刻”是哪种？（单选）",
+      q1hint: "这一题基本决定主推 SKU",
+      q1a: "高强度看屏幕：眼睛干涩、脑力消耗大、下午容易疲惫",
+      q1b: "久坐与沉重感：身体发沉、下肢易浮肿、久坐后整体不适",
+      q1c: "换季或用嗓多：嗓子干痒不适、容易发紧、讲话需求大",
+      q1d: "没有明显问题：主要是日常保养/补充蔬菜感",
+
+      q2: "2) 最近两周，你更常出现哪类“小困扰”？（单选）",
+      q2a: "眼干、酸胀、盯屏久了不舒服",
+      q2b: "久坐后发沉、容易水肿、精神黏糊",
+      q2c: "喉咙干、讲话多就不适、空气一干就明显",
+      q2d: "没有特别困扰",
+
+      q3: "3) 你更可能把它安排在一天的哪个时段？（单选）",
+      q3a: "早上（起床后/早餐前后）",
+      q3b: "中午/下午（午餐前后/下午容易困时）",
+      q3c: "晚上（晚餐后/睡前 2–3 小时）",
+      q3d: "不固定，看情况",
+
+      q4: "4) 你更喜欢哪种体验？（单选）",
+      q4a: "轻负担、长期坚持（温和稳定）",
+      q4b: "更想快速“感受到变化”（目标感更强）",
+
+      q5: "5) 你对“草本/青感”的接受度？（单选）",
+      q5hint: "用于匹配更容易坚持的口味路线",
+      q5a: "能接受微甜抹茶感（希望把草本苦感压下去）",
+      q5b: "更想要清爽轻饮/水果调，尽量降低“药感联想”",
+      q5c: "更偏清爽果甜/温润顺口，喝的时候就有“润”的即时感",
+
+      q6: "6) 你能接受的冲泡方式？（单选）",
+      q6a: "只用水冲（最快）",
+      q6b: "偶尔加奶/豆乳（更顺口）",
+      q6c: "摇一摇/搅拌/加冰（口感更像饮料）",
+
+      opt1: "可选：有没有需要避开的情况？（多选，可不选）",
+      opt1hint: "仅做提醒，不提供医疗建议",
+      opt1a: "备孕/孕期/哺乳期",
+      opt1b: "正在规律用药",
+      opt1c: "对草本/甜味来源/乳豆类过敏或不耐",
+      opt1d: "无",
+
+      opt2: "可选：你最想它带来的一个变化是什么？（一句话）",
+      wishPh: "例如：下午不那么昏沉 / 眼睛舒服点 / 嗓子不干 / 久坐不那么沉",
+
+      btnSubmit: "生成我的推荐",
+      btnReset: "清空重做",
+      btnExport: "导出结果 JSON",
+
+      msgMissing: "还有必答题未完成：请把第 1–6 题都选完再生成推荐。",
+      msgNoExport: "还没有可导出的结果：请先完成问卷并生成推荐。",
+      msgExported: "已导出 JSON（如浏览器拦截下载，请允许本页下载）。",
+
+      footer: "说明：推荐用于产品选择与饮用建议，不替代专业医疗意见。若处于特殊生理阶段或规律用药，建议先咨询专业人士并核对成分适配性。",
+
+      // 结果页
+      r_main: "你的主推",
+      r_backup: "备选",
+      r_scene: "SKU场景：",
+      r_need: "核心需求：",
+      r_herb: "草本组合：",
+      r_mainherb: "主草本",
+      r_coopherb: "协同草本",
+      r_taste: "口味路线：",
+      r_copybadge: "可直接复用的推荐理由文案",
+      r_score: "分数（内部）：",
+      safety: "⚠️ 你勾选了特殊情况（生理阶段/用药/过敏等），建议在使用前先核对成分并咨询专业人士。",
+
+      // 建议
+      tip_time_eye_noon: "饮用节奏：中午/下午是明眸款最典型的“下午疲惫前置干预”时段。",
+      tip_time_eye: "饮用节奏：建议放在用眼高峰前后（上午/下午工作段），更容易坚持。",
+      tip_time_light_morning: "饮用节奏：早上更适合作为“轻盈启动”，把一天状态拉到更轻快的轨道。",
+      tip_time_light: "饮用节奏：建议放在久坐前后（如午餐后/下午），配合走动与补水更容易体感明显。",
+      tip_time_throat_night: "饮用节奏：晚上适合做“温润收尾”，注意睡前 2–3 小时。",
+      tip_time_throat: "饮用节奏：建议在用嗓前后或空调房久待时饮用，强化“入口就润”的即时体验。",
+
+      tip_prep_water: "冲泡建议：先少量水搅匀成浆再加满，更细腻。",
+      tip_prep_milk: "冲泡建议：加无糖豆乳/燕麦奶更顺口，也更适合想把草本感压低的人。",
+      tip_prep_shake: "冲泡建议：摇一摇/加冰更像饮料；对轻饮/果味路线更友好。",
+
+      backupText: (need)=>`当你的主要困扰更偏「${need}」时，备选更贴合。`,
+      copyBuilder: (top, rs, wish)=>(
+        `推荐你从「${top.name}」开始：因为${rs.join("、")}，它的草本组合是「主草本：${top.herbs.main} + 协同草本：${top.herbs.coop}」，并采用「${top.tasteRoute}」让口味更容易坚持。` +
+        (wish ? `你提到想要「${wish}」，建议连续坚持 14 天观察体感变化。` : "建议连续坚持 14 天观察体感变化。")
+      )
     },
-    LIGHT: {
-      key: "LIGHT",
-      name: "轻盈款",
-      scene: "久坐与沉重感",
-      need: "身体发沉、下肢易浮肿、久坐后整体不适",
-      herbs: { main: "茯苓", coop: "薏苡仁（强化配伍温和性与长期饮用适宜性）" },
-      tasteRoute: "清爽型或轻饮水果调路线，最大程度降低“药感”联想",
-      coreCopy: "更适合久坐人群与“发沉/浮肿感”，强调“轻负担 + 更轻盈的体感”。"
-    },
-    THROAT: {
-      key: "THROAT",
-      name: "润喉款",
-      scene: "换季与用嗓敏感",
-      need: "嗓子干痒不适、日常发声需求大、对气候敏感",
-      herbs: { main: "浙贝母", coop: "罗汉果（平衡天然甜感并控制对喉部的刺激性）" },
-      tasteRoute: "清爽果味或轻甜温润路线，饮用过程强化“生津润口”的即时感受",
-      coreCopy: "更适合换季、空调房或用嗓多场景，强调“入口就润 + 持续更舒服”。"
+    ko: {
+      htmlLang: "ko",
+      pageTitle: "한방 청즙 | 간편 추천 설문",
+      title: "한방 청즙 | 간편 추천 설문",
+      sub: "약 1–2분 소요. 나에게 맞는 SKU(명안/가벼움/목편안)와 꾸준히 마시기 쉬운 맛·섭취 리듬을 추천해 드립니다.<br/><span class='muted'>※ 기본적으로 데이터는 업로드되지 않으며, 결과를 JSON으로 내보낼 수 있습니다.</span>",
+      nameLabel: "이름/호칭 (선택)",
+      namePh: "예: 민지 / 익명",
+      ageLabel: "연령대 (선택)",
+      age0: "입력 안 함",
+
+      q1: "1) ‘가장 필요할 때’는 언제인가요? (단일 선택)",
+      q1hint: "이 문항이 추천 SKU를 가장 크게 결정합니다.",
+      q1a: "고강도 화면 사용: 눈 건조/피로, 두뇌 소모, 오후에 쉽게 지침",
+      q1b: "오래 앉아 있음/무거움: 몸이 처지고, 다리가 붓기 쉬움, 전반적으로 불편",
+      q1c: "환절기/목 사용 많음: 목이 건조·간질, 쉽게 뻣뻣해짐, 말할 일이 많음",
+      q1d: "특별한 문제 없음: 일상 케어/채소 보충 느낌으로",
+
+      q2: "2) 최근 2주 동안 더 자주 느낀 ‘작은 불편’은? (단일 선택)",
+      q2a: "눈 건조/뻑뻑함, 화면을 오래 보면 불편",
+      q2b: "오래 앉으면 무겁고 붓는 느낌, 컨디션이 둔함",
+      q2c: "목이 건조/불편, 공기가 건조하면 더 심함",
+      q2d: "딱히 없음",
+
+      q3: "3) 하루 중 언제 마시기 가장 쉬울까요? (단일 선택)",
+      q3a: "아침 (기상 후/아침 식사 전후)",
+      q3b: "점심/오후 (점심 전후/오후에 졸릴 때)",
+      q3c: "저녁 (저녁 식사 후/취침 2–3시간 전)",
+      q3d: "일정하지 않음",
+
+      q4: "4) 어떤 ‘체감 스타일’을 선호하나요? (단일 선택)",
+      q4a: "부담 없이 꾸준히 (부드럽고 안정적)",
+      q4b: "변화가 느껴지는 편이 좋음 (목표 지향)",
+
+      q5: "5) ‘허브/청’ 느낌(쌉싸름함)에 대한 수용도는? (단일 선택)",
+      q5hint: "맛 라인(말차/상큼 라이트/상큼·은은 달콤)을 맞추기 위해 사용합니다.",
+      q5a: "은은한 단맛+말차 느낌 OK (허브 쓴맛은 최대한 가리고 싶음)",
+      q5b: "상큼한 라이트/과일 느낌 선호 ( ‘약맛’ 연상 최소화)",
+      q5c: "상큼·은은 달콤/부드러운 느낌 (마시는 순간 ‘촉촉함’ 체감)",
+
+      q6: "6) 가능한 섞는 방식은? (단일 선택)",
+      q6a: "물만 타서 (가장 빠름)",
+      q6b: "가끔 우유/두유 추가 (더 부드럽게)",
+      q6c: "흔들기/섞기/얼음 추가 (음료처럼)",
+
+      opt1: "선택: 피하고 싶은 상황이 있나요? (복수 선택 가능)",
+      opt1hint: "안내용이며 의료 조언을 제공하지 않습니다.",
+      opt1a: "임신/수유/임신 준비 중",
+      opt1b: "규칙적으로 복용 중인 약이 있음",
+      opt1c: "허브/감미 원료/유제품·두류 알레르기 또는 불내증",
+      opt1d: "해당 없음",
+
+      opt2: "선택: 가장 기대하는 변화 한 가지는? (한 문장)",
+      wishPh: "예: 오후에 덜 처지기 / 눈이 편해지기 / 목이 덜 건조하기 / 오래 앉아도 덜 무겁기",
+
+      btnSubmit: "내 추천 보기",
+      btnReset: "다시 하기",
+      btnExport: "결과 JSON 내보내기",
+
+      msgMissing: "필수 문항(1–6)을 모두 선택해 주세요.",
+      msgNoExport: "내보낼 결과가 없습니다. 먼저 설문을 완료해 주세요.",
+      msgExported: "JSON 파일을 저장했습니다. (브라우저가 다운로드를 차단하면 허용해 주세요.)",
+
+      footer: "안내: 본 추천은 제품 선택 및 섭취 방법 제안용이며, 전문 의료 조언을 대체하지 않습니다. 특수 상황이 있다면 성분 적합성을 확인하고 전문가와 상담하세요.",
+
+      // 결과页
+      r_main: "메인 추천",
+      r_backup: "대안(서브)",
+      r_scene: "사용 상황: ",
+      r_need: "핵심 니즈: ",
+      r_herb: "허브 조합: ",
+      r_mainherb: "주원료",
+      r_coopherb: "보조원료",
+      r_taste: "맛 라인: ",
+      r_copybadge: "복사해서 바로 쓰는 추천 문구",
+      r_score: "점수(내부): ",
+      safety: "⚠️ 특수 상황(임신/수유/약 복용/알레르기 등)을 선택하셨습니다. 섭취 전 성분을 확인하고 전문가와 상담하세요.",
+
+      // 建议
+      tip_time_eye_noon: "섭취 리듬: 점심/오후는 ‘오후 처짐’ 전후에 배치하기 좋아 습관화가 쉽습니다.",
+      tip_time_eye: "섭취 리듬: 화면 사용이 많은 시간대 전후(오전·오후 업무 구간)에 두면 꾸준히 하기 좋아요.",
+      tip_time_light_morning: "섭취 리듬: 아침은 ‘가벼운 시작’을 만들기에 좋은 타이밍입니다.",
+      tip_time_light: "섭취 리듬: 오래 앉아 있는 시간 전후(점심 후/오후)에 두면 체감이 더 잘 연결됩니다.",
+      tip_time_throat_night: "섭취 리듬: 저녁은 ‘부드러운 마무리’에 적합합니다. 취침 2–3시간 전을 권장합니다.",
+      tip_time_throat: "섭취 리듬: 말 많이 하기 전후/건조한 공간에 있을 때 마시면 ‘촉촉함’ 체감을 살릴 수 있어요.",
+
+      tip_prep_water: "타는 법: 물을 조금만 먼저 넣어 풀어준 뒤, 나머지를 채우면 더 부드럽습니다.",
+      tip_prep_milk: "타는 법: 무가당 두유/오트밀크를 섞으면 더 부드럽고 ‘허브감’이 약해집니다.",
+      tip_prep_shake: "타는 법: 흔들기/얼음 추가로 ‘음료처럼’ 마시기 좋아요.",
+
+      backupText: (need)=>`주된 불편이 “${need}” 쪽으로 더 기울 때는 이 타입도 잘 맞을 수 있어요.`,
+      copyBuilder: (top, rs, wish)=>(
+        `추천: 「${top.name}」부터 시작해 보세요. 이유는 ${rs.join(", ")} 때문이며, ` +
+        `허브 조합은 ‘주원료: ${top.herbs.main} + 보조원료: ${top.herbs.coop}’입니다. ` +
+        `또한 ‘${top.tasteRoute}’ 라인으로 맛 부담을 낮춰 꾸준히 마시기 좋게 설계되었습니다.` +
+        (wish ? ` 목표로 적어주신 “${wish}”를 기준으로 14일 정도 꾸준히 체감 변화를 확인해 보세요.` : " 14일 정도 꾸준히 체감 변화를 확인해 보세요.")
+      )
     }
   };
 
+  // ===================== SKU (语言化字段) =====================
+  const SKU_TEXT = {
+    zh: {
+      EYE: {
+        key:"EYE", name:"明眸款", scene:"高强度屏幕使用", need:"眼睛干涩、脑力消耗、下午易疲惫",
+        herbs:{ main:"杭白菊", coop:"决明子（严格控制总量以规避苦感）" },
+        tasteRoute:"微甜或抹茶主导，通过风味结构有效掩蔽草本苦感"
+      },
+      LIGHT: {
+        key:"LIGHT", name:"轻盈款", scene:"久坐与沉重感", need:"身体发沉、下肢易浮肿、久坐后整体不适",
+        herbs:{ main:"茯苓", coop:"薏苡仁（强化配伍温和性与长期饮用适宜性）" },
+        tasteRoute:"清爽型或轻饮水果调路线，最大程度降低“药感”联想"
+      },
+      THROAT: {
+        key:"THROAT", name:"润喉款", scene:"换季与用嗓敏感", need:"嗓子干痒不适、发声需求大、对气候敏感",
+        herbs:{ main:"浙贝母", coop:"罗汉果（平衡天然甜感并控制对喉部的刺激性）" },
+        tasteRoute:"清爽果味或轻甜温润路线，饮用过程强化“生津润口”的即时感受"
+      }
+    },
+    ko: {
+      EYE: {
+        key:"EYE", name:"명안(明眸) 타입", scene:"고강도 화면 사용", need:"눈 건조/피로, 두뇌 소모, 오후에 쉽게 지침",
+        herbs:{ main:"항백국(杭白菊)", coop:"결명자(決明子) (쓴맛을 줄이기 위해 총량을 엄격히 조절)" },
+        tasteRoute:"은은한 단맛 또는 말차 중심. 풍미 구조로 허브의 쌉싸름함을 효과적으로 완화"
+      },
+      LIGHT: {
+        key:"LIGHT", name:"가벼움(軽盈) 타입", scene:"오래 앉아 있음/무거움", need:"몸이 처지고, 다리가 붓기 쉬움, 오래 앉은 뒤 전반적 불편",
+        herbs:{ main:"복령(茯苓)", coop:"의이인(薏苡仁) (부드러운 배합으로 장기 섭취 적합성 강화)" },
+        tasteRoute:"상큼한 라이트/가벼운 과일 풍미. ‘약맛’ 연상을 최대한 낮추는 방향"
+      },
+      THROAT: {
+        key:"THROAT", name:"목편안(潤喉) 타입", scene:"환절기/목 사용 많음", need:"목이 건조·간질, 말할 일이 많고 날씨 변화에 민감",
+        herbs:{ main:"절패모(浙貝母)", coop:"나한과(羅漢果) (자연스러운 단맛으로 균형을 잡고 목 자극감을 낮춤)" },
+        tasteRoute:"상큼 과일향 또는 은은 달콤·부드러운 라인. 마시는 과정에서 ‘촉촉함’ 체감 강조"
+      }
+    }
+  };
+
+  // ===================== utils =====================
   const $ = (id) => document.getElementById(id);
   function getRadio(name){ const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ""; }
   function getChecks(name){ return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value); }
+  function escapeHtml(s){ return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+  function downloadText(filename, text){
+    const blob = new Blob([text], {type:"application/json;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
 
+  // ===================== language state =====================
+  let LANG = "ko"; // 默认进入韩语
+
+  function setLang(lang){
+    LANG = lang;
+    const t = I18N[LANG];
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.pageTitle;
+
+    $("t_title").textContent = t.title;
+    $("t_sub").innerHTML = t.sub;
+
+    $("t_name_label").textContent = t.nameLabel;
+    $("name").placeholder = t.namePh;
+    $("t_age_label").textContent = t.ageLabel;
+    $("t_age_0").textContent = t.age0;
+
+    $("t_q1").textContent = t.q1;
+    $("t_q1_hint").textContent = t.q1hint;
+    $("t_q1_a").textContent = t.q1a;
+    $("t_q1_b").textContent = t.q1b;
+    $("t_q1_c").textContent = t.q1c;
+    $("t_q1_d").textContent = t.q1d;
+
+    $("t_q2").textContent = t.q2;
+    $("t_q2_a").textContent = t.q2a;
+    $("t_q2_b").textContent = t.q2b;
+    $("t_q2_c").textContent = t.q2c;
+    $("t_q2_d").textContent = t.q2d;
+
+    $("t_q3").textContent = t.q3;
+    $("t_q3_a").textContent = t.q3a;
+    $("t_q3_b").textContent = t.q3b;
+    $("t_q3_c").textContent = t.q3c;
+    $("t_q3_d").textContent = t.q3d;
+
+    $("t_q4").textContent = t.q4;
+    $("t_q4_a").textContent = t.q4a;
+    $("t_q4_b").textContent = t.q4b;
+
+    $("t_q5").textContent = t.q5;
+    $("t_q5_hint").textContent = t.q5hint;
+    $("t_q5_a").textContent = t.q5a;
+    $("t_q5_b").textContent = t.q5b;
+    $("t_q5_c").textContent = t.q5c;
+
+    $("t_q6").textContent = t.q6;
+    $("t_q6_a").textContent = t.q6a;
+    $("t_q6_b").textContent = t.q6b;
+    $("t_q6_c").textContent = t.q6c;
+
+    $("t_opt1").textContent = t.opt1;
+    $("t_opt1_hint").textContent = t.opt1hint;
+    $("t_opt1_a").textContent = t.opt1a;
+    $("t_opt1_b").textContent = t.opt1b;
+    $("t_opt1_c").textContent = t.opt1c;
+    $("t_opt1_d").textContent = t.opt1d;
+
+    $("t_opt2").textContent = t.opt2;
+    $("wish").placeholder = t.wishPh;
+
+    $("t_btn_submit").textContent = t.btnSubmit;
+    $("btnReset").textContent = t.btnReset;
+    $("btnExport").textContent = t.btnExport;
+
+    $("t_footer").textContent = t.footer;
+
+    $("btnZh").classList.toggle("active", LANG==="zh");
+    $("btnKo").classList.toggle("active", LANG==="ko");
+
+    // 如果已有缓存结果，切换语言后重渲染结果（不改变答案）
+    const raw = localStorage.getItem("qingzhi_quiz_latest_bi");
+    if (raw){
+      try{
+        const obj = JSON.parse(raw);
+        if (obj && obj.answers && obj.recommendation && obj.recommendation._picked && obj.recommendation.scores){
+          render(obj.answers, obj.recommendation._picked, obj.recommendation.scores, true);
+        }
+      }catch(_){}
+    }
+  }
+
+  // ===================== scoring (language-agnostic) =====================
   function validateRequired(){
     const required = ["scene","secondary","time","style","taste","prep"];
     return required.filter(k => !getRadio(k));
   }
 
-  // 评分：主场景强决定 + 次级纠偏 + 风味匹配加权
   function score(a){
     let s = { EYE:0, LIGHT:0, THROAT:0 };
 
-    // Q1 主场景（权重最高）
     if (a.scene === "eyes") s.EYE += 6;
     if (a.scene === "heavy") s.LIGHT += 6;
     if (a.scene === "throat") s.THROAT += 6;
     if (a.scene === "daily") { s.EYE += 2; s.LIGHT += 2; s.THROAT += 2; }
 
-    // Q2 次级困扰（纠偏）
     if (a.secondary === "eyes") s.EYE += 3;
     if (a.secondary === "heavy") s.LIGHT += 3;
     if (a.secondary === "throat") s.THROAT += 3;
     if (a.secondary === "none") { s.EYE += 1; s.LIGHT += 1; s.THROAT += 1; }
 
-    // Q3 时段（弱加权：帮助给建议与备选）
-    if (a.time === "noon") s.EYE += 1;      // 下午疲惫常出现
-    if (a.time === "night") s.THROAT += 1;  // 晚上更容易感到干
-    if (a.time === "morning") s.LIGHT += 1; // 早上更适合做“轻盈节奏”
+    if (a.time === "noon") s.EYE += 1;
+    if (a.time === "night") s.THROAT += 1;
+    if (a.time === "morning") s.LIGHT += 1;
     if (a.time === "flex") { s.EYE += 1; s.LIGHT += 1; }
 
-    // Q4 体验偏好（目标型稍偏“明眸/轻盈”感知更明确；温和型稍偏“润喉/轻盈”）
     if (a.style === "target") { s.EYE += 1; s.LIGHT += 1; }
     if (a.style === "gentle") { s.THROAT += 1; s.LIGHT += 1; }
 
-    // Q5 口味路线匹配（按你给的口味路线）
     if (a.taste === "matcha") s.EYE += 2;
     if (a.taste === "lightfruit") s.LIGHT += 2;
     if (a.taste === "freshsweet") s.THROAT += 2;
 
-    // Q6 冲泡偏好（轻加权）
-    if (a.prep === "milk") s.EYE += 1;      // 抹茶/微甜更友好
-    if (a.prep === "shake") { s.LIGHT += 1; s.THROAT += 1; } // 更像饮料，轻饮/果味更适配
+    if (a.prep === "milk") s.EYE += 1;
+    if (a.prep === "shake") { s.LIGHT += 1; s.THROAT += 1; }
     if (a.prep === "water") { s.EYE += 1; s.LIGHT += 1; }
 
     return s;
@@ -265,124 +564,106 @@
     const arr = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
     const [topK, topV] = arr[0];
     const [secK, secV] = arr[1];
-    const close = (topV - secV) <= 2; // 分差小就给备选
+    const close = (topV - secV) <= 2;
     return { top: topK, backup: close ? secK : "", ranking: arr };
   }
 
-  function escapeHtml(s){
-    return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+  // ===================== render =====================
+  function buildTimeTip(t, topKey, time){
+    if (topKey==="EYE") return (time==="noon") ? t.tip_time_eye_noon : t.tip_time_eye;
+    if (topKey==="LIGHT") return (time==="morning") ? t.tip_time_light_morning : t.tip_time_light;
+    if (topKey==="THROAT") return (time==="night") ? t.tip_time_throat_night : t.tip_time_throat;
+    return "";
   }
 
-  function buildTips(a, sku){
-    // 时段建议（更贴合场景）
-    let timeTip = "";
-    if (sku.key === "EYE"){
-      timeTip = (a.time === "noon") ? "饮用节奏：你选了中午/下午，这是明眸款最典型的“下午疲惫前置干预”时段。"
-                                    : "饮用节奏：建议把它放在“用眼高峰前后”（如上午/下午工作段），更容易形成习惯。";
-    }
-    if (sku.key === "LIGHT"){
-      timeTip = (a.time === "morning") ? "饮用节奏：早上更适合作为“轻盈启动”，帮助你把一天的状态拉到更轻快的轨道。"
-                                       : "饮用节奏：建议放在久坐前后（如午餐后/下午），配合多走动与补水更容易体感明显。";
-    }
-    if (sku.key === "THROAT"){
-      timeTip = (a.time === "night") ? "饮用节奏：晚上饮用更适合做“温润收尾”，注意睡前 2–3 小时。"
-                                     : "饮用节奏：建议在用嗓前后或空调房久待时饮用，强化“入口就润”的即时体验。";
-    }
-
-    // 冲泡建议
-    let prepTip = "";
-    if (a.prep === "water") prepTip = "冲泡建议：先少量水搅匀成浆再加满，更细腻、挂壁更少。";
-    if (a.prep === "milk") prepTip = "冲泡建议：加无糖豆乳/燕麦奶更顺口，也更适合想把草本感压得更低的人。";
-    if (a.prep === "shake") prepTip = "冲泡建议：摇一摇/加冰更像饮料；对“轻饮/果味路线”更友好。";
-
-    // 风味路线一句话（直接用你的口味路线）
-    const tasteTip = `口味路线：${sku.tasteRoute}。`;
-
-    return { timeTip, prepTip, tasteTip };
+  function buildPrepTip(t, prep){
+    if (prep==="water") return t.tip_prep_water;
+    if (prep==="milk") return t.tip_prep_milk;
+    if (prep==="shake") return t.tip_prep_shake;
+    return "";
   }
 
-  function render(a, picked, scores){
-    const top = SKUS[picked.top];
-    const backup = picked.backup ? SKUS[picked.backup] : null;
-    const tips = buildTips(a, top);
+  function render(a, picked, scores, fromCache=false){
+    const t = I18N[LANG];
+    const skus = SKU_TEXT[LANG];
 
-    const avoid = getChecks("avoid");
-    let safety = "";
-    if (avoid.includes("pregnant") || avoid.includes("medicine") || avoid.includes("allergy")) {
-      safety = "⚠️ 你勾选了特殊情况（生理阶段/用药/过敏等），建议在使用前先核对成分并咨询专业人士。";
-    }
+    const top = skus[picked.top];
+    const backup = picked.backup ? skus[picked.backup] : null;
 
-    const wish = ($("wish").value || "").trim();
-    const reasonParts = [];
-    if (a.scene === "eyes" || a.secondary === "eyes") reasonParts.push("你的核心场景是高强度用眼/屏幕");
-    if (a.scene === "heavy" || a.secondary === "heavy") reasonParts.push("你更在意久坐后的发沉与浮肿感");
-    if (a.scene === "throat" || a.secondary === "throat") reasonParts.push("你对换季/用嗓导致的喉部不适更敏感");
-    if (!reasonParts.length) reasonParts.push("你更偏向日常保养与轻量补充");
+    const timeTip = buildTimeTip(t, top.key, a.time);
+    const prepTip = buildPrepTip(t, a.prep);
 
-    const copy =
-      `推荐你从「${top.name}」开始：` +
-      `因为${reasonParts.join("、")}，它的草本组合是「主草本：${top.herbs.main} + 协同草本：${top.herbs.coop}」，` +
-      `并且采用「${top.tasteRoute}」让口味更容易坚持。` +
-      (wish ? ` 你提到想要「${wish}」，建议连续坚持 14 天观察体感变化。` : " 建议连续坚持 14 天观察体感变化。");
+    const avoid = a.avoid || getChecks("avoid");
+    const safety = (avoid.includes("pregnant") || avoid.includes("medicine") || avoid.includes("allergy")) ? t.safety : "";
 
+    const wish = (a.wish != null ? a.wish : ($("wish").value||"")).trim();
+
+    const reasons = [];
+    if (a.scene==="eyes" || a.secondary==="eyes") reasons.push(LANG==="zh" ? "你的核心场景偏高强度用眼/屏幕" : "핵심 상황이 ‘화면 사용/눈 피로’");
+    if (a.scene==="heavy" || a.secondary==="heavy") reasons.push(LANG==="zh" ? "你更在意久坐后的发沉与浮肿感" : "‘무거움/붓기감’이 더 신경 쓰임");
+    if (a.scene==="throat" || a.secondary==="throat") reasons.push(LANG==="zh" ? "你对换季/用嗓导致的喉部不适更敏感" : "‘목 건조/환절기 민감’이 더 큼");
+    if (!reasons.length) reasons.push(LANG==="zh" ? "你更偏向日常保养与轻量补充" : "일상 케어 목적이 강함");
+
+    const copy = t.copyBuilder(top, reasons, wish);
     const scoreLine = `EYE:${scores.EYE} / LIGHT:${scores.LIGHT} / THROAT:${scores.THROAT}`;
 
     $("result").innerHTML = `
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
-        <span class="badge">你的主推</span>
+        <span class="badge">${t.r_main}</span>
         <strong style="font-size:16px;">${top.name}</strong>
       </div>
 
       <div class="muted" style="margin-bottom:10px;">
-        <span class="pill">SKU场景：${top.scene}</span>
-        <span class="pill">核心需求：${top.need}</span>
+        <span class="pill">${t.r_scene}${top.scene}</span>
+        <span class="pill">${t.r_need}${top.need}</span>
       </div>
 
       <div style="line-height:1.7;">
-        <div><strong>草本组合：</strong>主草本「${top.herbs.main}」；协同草本「${top.herbs.coop}」</div>
-        <div><strong>口味路线：</strong>${top.tasteRoute}</div>
-        <div style="margin-top:8px;">✅ ${tips.timeTip}</div>
-        <div>✅ ${tips.prepTip}</div>
+        <div><strong>${t.r_herb}</strong> ${t.r_mainherb}「${top.herbs.main}」 · ${t.r_coopherb}「${top.herbs.coop}」</div>
+        <div><strong>${t.r_taste}</strong>${top.tasteRoute}</div>
+        <div style="margin-top:8px;">✅ ${timeTip}</div>
+        <div>✅ ${prepTip}</div>
         ${safety ? `<div style="margin-top:10px;">${safety}</div>` : ""}
       </div>
 
       ${backup ? `
         <div style="margin-top:14px;">
-          <span class="badge">备选</span>
+          <span class="badge">${t.r_backup}</span>
           <strong>${backup.name}</strong>
           <div class="muted" style="margin-top:6px; line-height:1.6;">
-            当你的主要困扰更偏「${backup.need}」时，备选更贴合。
+            ${t.backupText(backup.need)}
           </div>
         </div>
       ` : ""}
 
       <div style="margin-top:14px;">
-        <div class="badge">可直接复用的推荐理由文案</div>
+        <div class="badge">${t.r_copybadge}</div>
         <div style="margin-top:8px; padding:10px 12px; background:white; border:1px solid #ececf3; border-radius:12px;">
           ${escapeHtml(copy)}
         </div>
       </div>
 
-      <div style="margin-top:12px;" class="mono muted">分数（内部）：${scoreLine}</div>
+      <div style="margin-top:12px;" class="mono muted">${t.r_score}${scoreLine}</div>
     `;
     $("result").style.display = "block";
 
     const payload = {
-      answers: a,
+      lang: LANG,
+      answers: {...a, lang: LANG},
       recommendation: {
-        top: top,
-        backup: backup || null,
-        tips,
-        copy,
-        safety,
-        scores
+        topKey: picked.top,
+        backupKey: picked.backup || "",
+        _picked: picked,
+        scores,
+        copy
       }
     };
-    localStorage.setItem("qingzhi_quiz_latest", JSON.stringify(payload));
+    localStorage.setItem("qingzhi_quiz_latest_bi", JSON.stringify(payload));
   }
 
   function collect(){
     return {
+      lang: LANG,
       name: ($("name").value || "").trim(),
       age: $("age").value || "",
       scene: getRadio("scene"),
@@ -397,29 +678,20 @@
     };
   }
 
-  function downloadText(filename, text){
-    const blob = new Blob([text], {type:"application/json;charset=utf-8"});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }
+  // ===================== events =====================
+  $("btnZh").addEventListener("click", ()=> setLang("zh"));
+  $("btnKo").addEventListener("click", ()=> setLang("ko"));
+  $("btnToggleLang").addEventListener("click", ()=> setLang(LANG==="zh" ? "ko" : "zh"));
 
   $("quiz").addEventListener("submit", (e)=>{
     e.preventDefault();
     $("msg").textContent = "";
-
     const missing = validateRequired();
     if (missing.length){
-      $("msg").textContent = "还有必答题未完成：请把第 1–6 题都选完再生成推荐。";
+      $("msg").textContent = I18N[LANG].msgMissing;
       $("result").style.display = "none";
       return;
     }
-
     const a = collect();
     const scores = score(a);
     const picked = pick(scores);
@@ -436,15 +708,28 @@
   });
 
   $("btnExport").addEventListener("click", ()=>{
-    const raw = localStorage.getItem("qingzhi_quiz_latest");
+    const raw = localStorage.getItem("qingzhi_quiz_latest_bi");
     if (!raw){
-      $("msg").textContent = "还没有可导出的结果：请先完成问卷并生成推荐。";
+      $("msg").textContent = I18N[LANG].msgNoExport;
       return;
     }
     const stamp = (new Date()).toISOString().slice(0,19).replaceAll(":","").replace("T","_");
-    downloadText(`qingzhi_quiz_result_${stamp}.json`, raw);
-    $("msg").textContent = "已导出 JSON（如浏览器拦截下载，请允许本页下载）。";
+    downloadText(`qingzhi_quiz_result_${LANG}_${stamp}.json`, raw);
+    $("msg").textContent = I18N[LANG].msgExported;
   });
+
+  // ===================== init =====================
+  (function init(){
+    // 如果用户之前选择过语言，优先沿用；否则默认韩语
+    const raw = localStorage.getItem("qingzhi_quiz_latest_bi");
+    if (raw){
+      try{
+        const obj = JSON.parse(raw);
+        if (obj && (obj.lang==="zh" || obj.lang==="ko")) LANG = obj.lang;
+      }catch(_){}
+    }
+    setLang(LANG);
+  })();
 </script>
 </body>
 </html>
