@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>汉方青汁｜轻量推荐问卷</title>
+  <style>
+    :root { --max: 860px; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+           margin: 0; background: #f6f7fb; color: #111; }
+    header { padding: 20px 16px; background: white; border-bottom: 1px solid #e9e9ef; }
+    header .wrap { max-width: var(--max); margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .sub { margin: 0; color: #555; font-size: 13px; line-height: 1.5; }
+    main { padding: 16px; }
+    .wrap { max-width: var(--max); margin: 0 auto; }
+    .card { background: white; border: 1px solid #ececf3; border-radius: 14px; padding: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+    .q { padding: 14px 0; border-top: 1px dashed #eee; }
+    .q:first-child { border-top: 0; }
+    .q-title { font-weight: 650; margin: 0 0 10px; }
+    .q-hint { margin: -6px 0 10px; color: #666; font-size: 12px; }
+    .opt { display: grid; gap: 8px; }
+    label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px;
+            border: 1px solid #ececf3; border-radius: 12px; cursor: pointer; }
+    label:hover { background: #fafafe; }
+    input[type="radio"], input[type="checkbox"] { margin-top: 2px; }
+    .row { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .row.two { grid-template-columns: 1fr 1fr; } }
+    .field { display: grid; gap: 6px; }
+    input[type="text"], textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #ececf3; outline: none; background: white;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button { border: 0; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 650; background: #111; color: white; }
+    button.secondary { background: #eef0f8; color: #111; }
+    button.ghost { background: transparent; color: #111; border: 1px solid #ececf3; }
+    .msg { margin-top: 10px; color: #b00020; font-size: 13px; }
+    .result { margin-top: 14px; padding: 14px; border-radius: 14px; border: 1px solid #e7e7f2; background: #fbfbff; }
+    .badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; border: 1px solid #e7e7f2; background: white; font-size: 12px; margin-right: 8px;}
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12px; }
+    footer { padding: 16px; color: #666; font-size: 12px; }
+    footer .wrap { max-width: var(--max); margin: 0 auto; }
+    .muted { color: #666; }
+    .pill { display:inline-flex; padding:6px 10px; border-radius:999px; border:1px solid #ececf3; background:#fff; margin:6px 6px 0 0; font-size:12px; }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>汉方青汁｜轻量推荐问卷</h1>
+    <p class="sub">
+      用时约 1–2 分钟。用于匹配更适合你的 SKU（明眸 / 轻盈 / 润喉）以及更容易坚持的口味与饮用节奏。<br/>
+      <span class="muted">（默认不上传任何数据；你可在最后导出 JSON 自行留存。）</span>
+    </p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="card">
+      <form id="quiz">
+
+        <div class="row two">
+          <div class="field">
+            <label class="q-title" for="name">称呼（可选）</label>
+            <input id="name" type="text" placeholder="例如：小林 / 匿名" />
+          </div>
+          <div class="field">
+            <label class="q-title" for="age">年龄段（可选）</label>
+            <select id="age">
+              <option value="">不填</option>
+              <option value="18-24">18–24</option>
+              <option value="25-34">25–34</option>
+              <option value="35-44">35–44</option>
+              <option value="45+">45+</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Q1：核心场景（决定主SKU） -->
+        <div class="q">
+          <p class="q-title">1) 你最典型的“需要它的时刻”是哪种？（单选）</p>
+          <p class="q-hint">这一题基本决定主推 SKU</p>
+          <div class="opt">
+            <label><input type="radio" name="scene" value="eyes"> 高强度看屏幕：眼睛干涩、脑力消耗大、下午容易疲惫</label>
+            <label><input type="radio" name="scene" value="heavy"> 久坐与沉重感：身体发沉、下肢易浮肿、久坐后整体不适</label>
+            <label><input type="radio" name="scene" value="throat"> 换季或用嗓多：嗓子干痒不适、容易发紧、讲话需求大</label>
+            <label><input type="radio" name="scene" value="daily"> 没有明显问题：主要是日常保养/补充蔬菜感</label>
+          </div>
+        </div>
+
+        <!-- Q2：次级症状（用于纠偏/给备选） -->
+        <div class="q">
+          <p class="q-title">2) 最近两周，你更常出现哪类“小困扰”？（单选）</p>
+          <div class="opt">
+            <label><input type="radio" name="secondary" value="eyes"> 眼干、酸胀、盯屏久了不舒服</label>
+            <label><input type="radio" name="secondary" value="heavy"> 久坐后发沉、容易水肿、精神黏糊</label>
+            <label><input type="radio" name="secondary" value="throat"> 喉咙干、讲话多就不适、空气一干就明显</label>
+            <label><input type="radio" name="secondary" value="none"> 没有特别困扰</label>
+          </div>
+        </div>
+
+        <!-- Q3：饮用时段（用于节奏与话术） -->
+        <div class="q">
+          <p class="q-title">3) 你更可能把它安排在一天的哪个时段？（单选）</p>
+          <div class="opt">
+            <label><input type="radio" name="time" value="morning"> 早上（起床后/早餐前后）</label>
+            <label><input type="radio" name="time" value="noon"> 中午/下午（午餐前后/下午容易困时）</label>
+            <label><input type="radio" name="time" value="night"> 晚上（晚餐后/睡前 2–3 小时）</label>
+            <label><input type="radio" name="time" value="flex"> 不固定，看情况</label>
+          </div>
+        </div>
+
+        <!-- Q4：强度偏好（温和 vs 明显） -->
+        <div class="q">
+          <p class="q-title">4) 你更喜欢哪种体验？（单选）</p>
+          <div class="opt">
+            <label><input type="radio" name="style" value="gentle"> 轻负担、长期坚持（温和稳定）</label>
+            <label><input type="radio" name="style" value="target"> 更想快速“感受到变化”（目标感更强）</label>
+          </div>
+        </div>
+
+        <!-- Q5：口味接受度（贴合你口味路线） -->
+        <div class="q">
+          <p class="q-title">5) 你对“草本/青感”的接受度？（单选）</p>
+          <p class="q-hint">决定用“微甜抹茶 / 清爽轻饮 / 清爽果甜温润”哪条口味路线更好坚持</p>
+          <div class="opt">
+            <label><input type="radio" name="taste" value="matcha"> 能接受微甜抹茶感（希望把草本苦感压下去）</label>
+            <label><input type="radio" name="taste" value="lightfruit"> 更想要清爽轻饮/水果调，尽量降低“药感联想”</label>
+            <label><input type="radio" name="taste" value="freshsweet"> 更偏清爽果甜/温润顺口，喝的时候就有“润”的即时感</label>
+          </div>
+        </div>
+
+        <!-- Q6：冲泡偏好（用于建议） -->
+        <div class="q">
+          <p class="q-title">6) 你能接受的冲泡方式？（单选）</p>
+          <div class="opt">
+            <label><input type="radio" name="prep" value="water"> 只用水冲（最快）</label>
+            <label><input type="radio" name="prep" value="milk"> 偶尔加奶/豆乳（更顺口）</label>
+            <label><input type="radio" name="prep" value="shake"> 摇一摇/搅拌/加冰（口感更像饮料）</label>
+          </div>
+        </div>
+
+        <!-- 可选题：避开情况 -->
+        <div class="q">
+          <p class="q-title">可选：有没有需要避开的情况？（多选，可不选）</p>
+          <p class="q-hint">仅做提醒，不提供医疗建议</p>
+          <div class="opt">
+            <label><input type="checkbox" name="avoid" value="pregnant"> 备孕/孕期/哺乳期</label>
+            <label><input type="checkbox" name="avoid" value="medicine"> 正在规律用药</label>
+            <label><input type="checkbox" name="avoid" value="allergy"> 对草本/甜味来源/乳豆类过敏或不耐</label>
+            <label><input type="checkbox" name="avoid" value="none"> 无</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <p class="q-title">可选：你最想它带来的一个变化是什么？（一句话）</p>
+          <textarea id="wish" placeholder="例如：下午不那么昏沉 / 眼睛舒服点 / 嗓子不干 / 久坐不那么沉"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit">生成我的推荐</button>
+          <button class="secondary" type="button" id="btnReset">清空重做</button>
+          <button class="ghost" type="button" id="btnExport">导出结果 JSON</button>
+        </div>
+
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <div class="result" id="result" style="display:none;"></div>
+      </form>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="muted">
+          说明：推荐用于产品选择与饮用建议，不替代专业医疗意见。若处于特殊生理阶段或规律用药，建议先咨询专业人士并核对成分适配性。
+        </div>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+  // 你的三款 SKU（按你给的表：主草本 + 协同草本 + 口味路线）
+  const SKUS = {
+    EYE: {
+      key: "EYE",
+      name: "明眸款",
+      scene: "高强度屏幕使用",
+      need: "眼睛干涩、脑力消耗、下午易疲惫",
+      herbs: { main: "杭白菊", coop: "决明子（严格控制总量以规避苦感）" },
+      tasteRoute: "微甜或抹茶主导，通过风味结构有效掩蔽草本苦感",
+      coreCopy: "更适合高强度用眼与屏幕场景，强调“清爽不负担 + 好坚持”。"
+    },
+    LIGHT: {
+      key: "LIGHT",
+      name: "轻盈款",
+      scene: "久坐与沉重感",
+      need: "身体发沉、下肢易浮肿、久坐后整体不适",
+      herbs: { main: "茯苓", coop: "薏苡仁（强化配伍温和性与长期饮用适宜性）" },
+      tasteRoute: "清爽型或轻饮水果调路线，最大程度降低“药感”联想",
+      coreCopy: "更适合久坐人群与“发沉/浮肿感”，强调“轻负担 + 更轻盈的体感”。"
+    },
+    THROAT: {
+      key: "THROAT",
+      name: "润喉款",
+      scene: "换季与用嗓敏感",
+      need: "嗓子干痒不适、日常发声需求大、对气候敏感",
+      herbs: { main: "浙贝母", coop: "罗汉果（平衡天然甜感并控制对喉部的刺激性）" },
+      tasteRoute: "清爽果味或轻甜温润路线，饮用过程强化“生津润口”的即时感受",
+      coreCopy: "更适合换季、空调房或用嗓多场景，强调“入口就润 + 持续更舒服”。"
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  function getRadio(name){ const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ""; }
+  function getChecks(name){ return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value); }
+
+  function validateRequired(){
+    const required = ["scene","secondary","time","style","taste","prep"];
+    return required.filter(k => !getRadio(k));
+  }
+
+  // 评分：主场景强决定 + 次级纠偏 + 风味匹配加权
+  function score(a){
+    let s = { EYE:0, LIGHT:0, THROAT:0 };
+
+    // Q1 主场景（权重最高）
+    if (a.scene === "eyes") s.EYE += 6;
+    if (a.scene === "heavy") s.LIGHT += 6;
+    if (a.scene === "throat") s.THROAT += 6;
+    if (a.scene === "daily") { s.EYE += 2; s.LIGHT += 2; s.THROAT += 2; }
+
+    // Q2 次级困扰（纠偏）
+    if (a.secondary === "eyes") s.EYE += 3;
+    if (a.secondary === "heavy") s.LIGHT += 3;
+    if (a.secondary === "throat") s.THROAT += 3;
+    if (a.secondary === "none") { s.EYE += 1; s.LIGHT += 1; s.THROAT += 1; }
+
+    // Q3 时段（弱加权：帮助给建议与备选）
+    if (a.time === "noon") s.EYE += 1;      // 下午疲惫常出现
+    if (a.time === "night") s.THROAT += 1;  // 晚上更容易感到干
+    if (a.time === "morning") s.LIGHT += 1; // 早上更适合做“轻盈节奏”
+    if (a.time === "flex") { s.EYE += 1; s.LIGHT += 1; }
+
+    // Q4 体验偏好（目标型稍偏“明眸/轻盈”感知更明确；温和型稍偏“润喉/轻盈”）
+    if (a.style === "target") { s.EYE += 1; s.LIGHT += 1; }
+    if (a.style === "gentle") { s.THROAT += 1; s.LIGHT += 1; }
+
+    // Q5 口味路线匹配（按你给的口味路线）
+    if (a.taste === "matcha") s.EYE += 2;
+    if (a.taste === "lightfruit") s.LIGHT += 2;
+    if (a.taste === "freshsweet") s.THROAT += 2;
+
+    // Q6 冲泡偏好（轻加权）
+    if (a.prep === "milk") s.EYE += 1;      // 抹茶/微甜更友好
+    if (a.prep === "shake") { s.LIGHT += 1; s.THROAT += 1; } // 更像饮料，轻饮/果味更适配
+    if (a.prep === "water") { s.EYE += 1; s.LIGHT += 1; }
+
+    return s;
+  }
+
+  function pick(scores){
+    const arr = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+    const [topK, topV] = arr[0];
+    const [secK, secV] = arr[1];
+    const close = (topV - secV) <= 2; // 分差小就给备选
+    return { top: topK, backup: close ? secK : "", ranking: arr };
+  }
+
+  function escapeHtml(s){
+    return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+  }
+
+  function buildTips(a, sku){
+    // 时段建议（更贴合场景）
+    let timeTip = "";
+    if (sku.key === "EYE"){
+      timeTip = (a.time === "noon") ? "饮用节奏：你选了中午/下午，这是明眸款最典型的“下午疲惫前置干预”时段。"
+                                    : "饮用节奏：建议把它放在“用眼高峰前后”（如上午/下午工作段），更容易形成习惯。";
+    }
+    if (sku.key === "LIGHT"){
+      timeTip = (a.time === "morning") ? "饮用节奏：早上更适合作为“轻盈启动”，帮助你把一天的状态拉到更轻快的轨道。"
+                                       : "饮用节奏：建议放在久坐前后（如午餐后/下午），配合多走动与补水更容易体感明显。";
+    }
+    if (sku.key === "THROAT"){
+      timeTip = (a.time === "night") ? "饮用节奏：晚上饮用更适合做“温润收尾”，注意睡前 2–3 小时。"
+                                     : "饮用节奏：建议在用嗓前后或空调房久待时饮用，强化“入口就润”的即时体验。";
+    }
+
+    // 冲泡建议
+    let prepTip = "";
+    if (a.prep === "water") prepTip = "冲泡建议：先少量水搅匀成浆再加满，更细腻、挂壁更少。";
+    if (a.prep === "milk") prepTip = "冲泡建议：加无糖豆乳/燕麦奶更顺口，也更适合想把草本感压得更低的人。";
+    if (a.prep === "shake") prepTip = "冲泡建议：摇一摇/加冰更像饮料；对“轻饮/果味路线”更友好。";
+
+    // 风味路线一句话（直接用你的口味路线）
+    const tasteTip = `口味路线：${sku.tasteRoute}。`;
+
+    return { timeTip, prepTip, tasteTip };
+  }
+
+  function render(a, picked, scores){
+    const top = SKUS[picked.top];
+    const backup = picked.backup ? SKUS[picked.backup] : null;
+    const tips = buildTips(a, top);
+
+    const avoid = getChecks("avoid");
+    let safety = "";
+    if (avoid.includes("pregnant") || avoid.includes("medicine") || avoid.includes("allergy")) {
+      safety = "⚠️ 你勾选了特殊情况（生理阶段/用药/过敏等），建议在使用前先核对成分并咨询专业人士。";
+    }
+
+    const wish = ($("wish").value || "").trim();
+    const reasonParts = [];
+    if (a.scene === "eyes" || a.secondary === "eyes") reasonParts.push("你的核心场景是高强度用眼/屏幕");
+    if (a.scene === "heavy" || a.secondary === "heavy") reasonParts.push("你更在意久坐后的发沉与浮肿感");
+    if (a.scene === "throat" || a.secondary === "throat") reasonParts.push("你对换季/用嗓导致的喉部不适更敏感");
+    if (!reasonParts.length) reasonParts.push("你更偏向日常保养与轻量补充");
+
+    const copy =
+      `推荐你从「${top.name}」开始：` +
+      `因为${reasonParts.join("、")}，它的草本组合是「主草本：${top.herbs.main} + 协同草本：${top.herbs.coop}」，` +
+      `并且采用「${top.tasteRoute}」让口味更容易坚持。` +
+      (wish ? ` 你提到想要「${wish}」，建议连续坚持 14 天观察体感变化。` : " 建议连续坚持 14 天观察体感变化。");
+
+    const scoreLine = `EYE:${scores.EYE} / LIGHT:${scores.LIGHT} / THROAT:${scores.THROAT}`;
+
+    $("result").innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+        <span class="badge">你的主推</span>
+        <strong style="font-size:16px;">${top.name}</strong>
+      </div>
+
+      <div class="muted" style="margin-bottom:10px;">
+        <span class="pill">SKU场景：${top.scene}</span>
+        <span class="pill">核心需求：${top.need}</span>
+      </div>
+
+      <div style="line-height:1.7;">
+        <div><strong>草本组合：</strong>主草本「${top.herbs.main}」；协同草本「${top.herbs.coop}」</div>
+        <div><strong>口味路线：</strong>${top.tasteRoute}</div>
+        <div style="margin-top:8px;">✅ ${tips.timeTip}</div>
+        <div>✅ ${tips.prepTip}</div>
+        ${safety ? `<div style="margin-top:10px;">${safety}</div>` : ""}
+      </div>
+
+      ${backup ? `
+        <div style="margin-top:14px;">
+          <span class="badge">备选</span>
+          <strong>${backup.name}</strong>
+          <div class="muted" style="margin-top:6px; line-height:1.6;">
+            当你的主要困扰更偏「${backup.need}」时，备选更贴合。
+          </div>
+        </div>
+      ` : ""}
+
+      <div style="margin-top:14px;">
+        <div class="badge">可直接复用的推荐理由文案</div>
+        <div style="margin-top:8px; padding:10px 12px; background:white; border:1px solid #ececf3; border-radius:12px;">
+          ${escapeHtml(copy)}
+        </div>
+      </div>
+
+      <div style="margin-top:12px;" class="mono muted">分数（内部）：${scoreLine}</div>
+    `;
+    $("result").style.display = "block";
+
+    const payload = {
+      answers: a,
+      recommendation: {
+        top: top,
+        backup: backup || null,
+        tips,
+        copy,
+        safety,
+        scores
+      }
+    };
+    localStorage.setItem("qingzhi_quiz_latest", JSON.stringify(payload));
+  }
+
+  function collect(){
+    return {
+      name: ($("name").value || "").trim(),
+      age: $("age").value || "",
+      scene: getRadio("scene"),
+      secondary: getRadio("secondary"),
+      time: getRadio("time"),
+      style: getRadio("style"),
+      taste: getRadio("taste"),
+      prep: getRadio("prep"),
+      avoid: getChecks("avoid"),
+      wish: ($("wish").value || "").trim(),
+      ts: new Date().toISOString()
+    };
+  }
+
+  function downloadText(filename, text){
+    const blob = new Blob([text], {type:"application/json;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  $("quiz").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    $("msg").textContent = "";
+
+    const missing = validateRequired();
+    if (missing.length){
+      $("msg").textContent = "还有必答题未完成：请把第 1–6 题都选完再生成推荐。";
+      $("result").style.display = "none";
+      return;
+    }
+
+    const a = collect();
+    const scores = score(a);
+    const picked = pick(scores);
+    render(a, picked, scores);
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  });
+
+  $("btnReset").addEventListener("click", ()=>{
+    $("quiz").reset();
+    $("msg").textContent = "";
+    $("result").style.display = "none";
+    $("name").value = "";
+    $("wish").value = "";
+  });
+
+  $("btnExport").addEventListener("click", ()=>{
+    const raw = localStorage.getItem("qingzhi_quiz_latest");
+    if (!raw){
+      $("msg").textContent = "还没有可导出的结果：请先完成问卷并生成推荐。";
+      return;
+    }
+    const stamp = (new Date()).toISOString().slice(0,19).replaceAll(":","").replace("T","_");
+    downloadText(`qingzhi_quiz_result_${stamp}.json`, raw);
+    $("msg").textContent = "已导出 JSON（如浏览器拦截下载，请允许本页下载）。";
+  });
+</script>
+</body>
+</html>
